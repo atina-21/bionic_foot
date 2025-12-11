@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             RespondenSeeder::class,
-            AnkleAnglesAutoSeeder::class,
+            MonitoringSeeder::class,
         ]);
     }
 }

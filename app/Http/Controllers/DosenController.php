@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AnkleAngle;
+use App\Models\Monitoring;
 use App\Models\Responden;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -10,15 +10,6 @@ use Illuminate\Support\Facades\Auth;
 
 class DosenController extends Controller
 {
-    // public function dashboard()
-    // {
-    //     $responden = Responden::where('dosen_id', Auth::id())->get();
-
-    //     return view('dosen.dashboard', [
-    //         'respondenList' => $responden,
-    //     ]);
-    // }
-
     public function dashboard()
     {
         $dosenId = Auth::id();
@@ -35,7 +26,7 @@ class DosenController extends Controller
         $respondenList = Responden::where('dosen_id', $dosenId)->get();
 
         // Monitoring ringkas
-        $monitorings = AnkleAngle::whereHas('responden', function($q) use ($dosenId) {
+        $monitorings = Monitoring::whereHas('responden', function($q) use ($dosenId) {
                 $q->where('dosen_id', $dosenId);
             })
             ->with('responden')
@@ -50,34 +41,28 @@ class DosenController extends Controller
             'todayRespondenCount'
         ));
     }
-
     public function getChartData($id)
     {
         $responden = Responden::where('id', $id)
             ->where('dosen_id', Auth::id())
             ->firstOrFail();
 
-        $sensorData = AnkleAngle::where('responden_id', $id)
+        $sensorData = Monitoring::where('responden_id', $id)
             ->orderBy('timestamp', 'asc')
-            ->get([
-                'timestamp','angle','heel_x','heel_y','ankle_x','ankle_y','toe_x','toe_y'
-            ]);
+            ->get(['timestamp','angle','voltage','weights','temperature']);
 
         return response()->json([
-            'timestamps' => $sensorData->pluck('timestamp')->map(fn($t) => $t->format('Y-m-d H:i:s')),
+            // 'timestamps' => $sensorData->pluck('timestamp')->map(fn($t) => $t->format('Y-m-d H:i:s.v')),
+            'timestamps' => $sensorData->pluck('timestamp')->map(fn($t) => $t?->format('Y-m-d H:i:s.v')),
             'angle'      => $sensorData->pluck('angle'),
-            'heel_x'     => $sensorData->pluck('heel_x'),
-            'heel_y'     => $sensorData->pluck('heel_y'),
-            'ankle_x'    => $sensorData->pluck('ankle_x'),
-            'ankle_y'    => $sensorData->pluck('ankle_y'),
-            'toe_x'      => $sensorData->pluck('toe_x'),
-            'toe_y'      => $sensorData->pluck('toe_y'),
+            'voltage'    => $sensorData->pluck('voltage'),
+            'weights'    => $sensorData->pluck('weights'),
+            'temperature'=> $sensorData->pluck('temperature'),
         ]);
     }
-
     public function monitoring()
     {
-        $monitorings = AnkleAngle::whereHas('responden', function($q) {
+        $monitorings = Monitoring::whereHas('responden', function($q) {
                 $q->where('dosen_id', Auth::id());
             })
             ->with('responden')

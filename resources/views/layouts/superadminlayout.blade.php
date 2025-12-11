@@ -6,8 +6,6 @@
 
   <title>@yield('title', 'Bionic Fott')</title>
 
-  {{-- <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}"> --}}
-
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -227,7 +225,7 @@
       justify-content: space-between;
       font-size: 0.95rem;
     }
-
+    
     /* =============================== */
     /* RESPONSIVE (MOBILE FIRST) */
     /* =============================== */
@@ -270,8 +268,9 @@
 
         {{-- CENTER NAV --}}
         <nav class="nav-center">
-            <a href="{{ url('/') }}" class="nav-link">Monitoring</a>
-            {{-- <a href="{{ route('monitoring.index') }}" class="nav-link">Monitoring</a> --}}
+          <a href="{{ route('superadmin.dashboard') }}" class="nav-link">Dashboard</a>
+          <a href="{{ route('superadmin.monitoring') }}" class="nav-link">Monitoring</a>
+          <a href="{{ route('superadmin.dosen.index') }}" class="nav-link">Dosen</a>
         </nav>
 
         {{-- RIGHT: LOGOS + LOGIN --}}
@@ -322,8 +321,7 @@
     };
   </script>
 
-  {{-- <script src="{{ asset('assets/js/app.js') }}"></script> --}}
   @stack('scripts')
-
+  
 </body>
 </html>

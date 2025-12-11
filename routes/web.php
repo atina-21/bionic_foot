@@ -59,7 +59,9 @@ Route::middleware(['role:superadmin'])->prefix('superadmin')->name('superadmin.'
     // API dropdown (AJAX)
     Route::get('/get-responden/{dosenId}', [SuperAdminController::class, 'getResponden']);
     Route::get('/get-monitoring/{respondenId}', [SuperAdminController::class, 'getMonitoring']);
-
+    Route::get('/get-monitoring-by-dosen/{dosenId}', [SuperAdminController::class, 'getMonitoringByDosen']);
+    Route::get('/get-monitoring-filtered', [SuperAdminController::class, 'getMonitoringFiltered']);
+    Route::get('/get-monitoring-chunk', [SuperAdminController::class, 'getMonitoringChunk']);
 
     // CRUD Dosen
     Route::get('/dosen', [ManageDosenController::class,'index'])->name('dosen.index');

@@ -16,7 +16,7 @@ class ManageDosenController extends Controller
 
     public function create()
     {
-        return view('superadmin.dosen.create');
+        return view('superadmin.create_dosen');
     }
 
     public function store(Request $request)

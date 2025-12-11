@@ -12,7 +12,7 @@
         <th>Berat Badan</th>
         <th>Tinggi</th>
         <th>No Rekam Medik</th>
-        <th>Angle (°)</th><th>Heel X</th><th>Heel Y</th><th>Ankle X</th><th>Ankle Y</th><th>Toe X</th><th>Toe Y</th>
+        <th>Angle (°)</th><th>Voltage</th><th>Weights</th><th>Temperature</th>
       </tr>
     </thead>
     <tbody>
@@ -24,12 +24,15 @@
         <td>{{ $m->responden->tinggi_badan }}</td>
         <td>{{ $m->responden->no_rekam_medik }}</td>
         <td>{{ $m->angle }}</td>
-        <td>{{ $m->heel_x }}</td>
+        <td>{{ $m->voltage }}</td>
+        <td>{{ $m->weights }}</td>
+        <td>{{ $m->temperature }}</td>
+        {{-- <td>{{ $m->heel_x }}</td>
         <td>{{ $m->heel_y }}</td>
         <td>{{ $m->ankle_x }}</td>
         <td>{{ $m->ankle_y }}</td>
         <td>{{ $m->toe_x }}</td>
-        <td>{{ $m->toe_y }}</td>
+        <td>{{ $m->toe_y }}</td> --}}
       </tr>
       @endforeach
     </tbody>

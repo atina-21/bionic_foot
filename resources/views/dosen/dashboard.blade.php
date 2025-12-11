@@ -4,7 +4,7 @@
 
 @section('content')
 <section class="dashboard">
-  <h2>Dashboard — Dosen</h2>
+  <h2 style="font-size: 24px;"> <strong>Dashboard — Dosen</strong></h2>
 
   <div class="cards">
     <div class="card">
@@ -26,23 +26,18 @@
           <option value="{{ $r->id }}">{{ $r->nama }}</option>
         @endforeach
     </select>
-
     <canvas id="lineChartDosen" class="mt-3"></canvas>
   </div>
 
-  <div class="responden-actions">
-    <a href="{{ route('dosen.responden.index') }}" class="btn-secondary">Kelola Responden</a>
-  </div>
-
   <div class="monitoring-list">
-    <h3>Monitoring (Responden Milik Anda)</h3>
+    <h2 style="font-size: 24px; margin: 40px 0 0 0;"><strong>Overview Monitoring</strong></h2>
     <div class="table-card">
       <table class="table">
         <thead>
           <tr>
             <th>ID</th><th>Nama</th><th>Berat Badan</th><th>Tinggi</th>
             <th>No Rekam Medik</th><th>Sudut (°)</th>
-            <th>Heel (x,y)</th><th>Ankle (x,y)</th><th>Toe (x,y)</th>
+            <th>Voltage</th><th>Weights</th><th>Temperature</th>
           </tr>
         </thead>
 
@@ -55,10 +50,9 @@
             <td>{{ $m->responden->tinggi_badan }}</td>
             <td>{{ $m->responden->no_rekam_medik }}</td>
             <td>{{ $m->angle }}</td>
-
-            <td>{{ $m->heel_x }}, {{ $m->heel_y }}</td>
-            <td>{{ $m->ankle_x }}, {{ $m->ankle_y }}</td>
-            <td>{{ $m->toe_x }}, {{ $m->toe_y }}</td>
+            <td>{{ $m->voltage }}</td>
+            <td>{{ $m->weights }}</td>
+            <td>{{ $m->temperature }}</td>
           </tr>
         @endforeach
         </tbody>
@@ -66,6 +60,40 @@
     </div>
 
     <a href="{{ route('dosen.monitoring') }}" class="btn btn-primary">Lihat Semua Monitoring</a>
+  </div>
+
+  <div class="responden-list" style="margin-top: 40px;">
+    <h2 style="font-size: 24px;"><strong>Daftar Responden Saya</strong></h2>
+
+    <div class="table-card" style="margin-top: 20px;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nama</th>
+            <th>Berat Badan</th>
+            <th>Tinggi Badan</th>
+            <th>No Rekam Medik</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @foreach($respondenList as $r)
+          <tr>
+            <td>{{ $r->id }}</td>
+            <td>{{ $r->nama }}</td>
+            <td>{{ $r->berat_badan }}</td>
+            <td>{{ $r->tinggi_badan }}</td>
+            <td>{{ $r->no_rekam_medik }}</td>
+          </tr>
+          @endforeach
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="responden-actions" style="margin: 20px 0 40px 0;">
+    <a href="{{ route('dosen.responden.index') }}" class="btn-primary" >Kelola Responden</a>
   </div>
 </section>
 
@@ -77,48 +105,42 @@ let ctx = document.getElementById('lineChartDosen').getContext('2d');
 let chart = new Chart(ctx, {
     type: 'line',
     data: {
-        labels: [],
-        datasets: [
-            { label: 'Angle (°)', data: [], fill: false },
-            { label: 'Heel X', data: [], fill: false },
-            { label: 'Heel Y', data: [], fill: false },
-            { label: 'Ankle X', data: [], fill: false },
-            { label: 'Ankle Y', data: [], fill: false },
-            { label: 'Toe X', data: [], fill: false },
-            { label: 'Toe Y', data: [], fill: false },
-        ]
+      labels: [],
+      datasets: [
+        { label: 'Angle (°)', data: [], fill: false },
+        { label: 'Voltage', data: [], fill: false },
+        { label: 'Weights', data: [], fill: false },
+        { label: 'Temperature', data: [], fill: false },
+      ]
     },
     options: {
-        responsive: true,
-        interaction: { mode: 'index' },
-        plugins: { legend: { position: 'bottom' } },
-        scales: {
-            x: { title: { display: true, text: 'Timestamp' }},
-            y: { title: { display: true, text: 'Sensor Value' }},
-        }
+      responsive: true,
+      interaction: { mode: 'index' },
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+          x: { title: { display: true, text: 'Timestamp' }},
+          y: { title: { display: true, text: 'Sensor Value' }},
+      }
     }
 });
 
 // ketika dropdown berubah
 document.getElementById('respondenSelect').addEventListener('change', function() {
-    let id = this.value;
-    if (!id) return;
+  let id = this.value;
+  if (!id) return;
 
-    fetch(`/dosen/chart-data/responden/${id}`)
-        .then(res => res.json())
-        .then(json => {
-            chart.data.labels = json.timestamps;
+  fetch(`/dosen/chart-data/responden/${id}`)
+    .then(res => res.json())
+    .then(json => {
+      chart.data.labels = json.timestamps;
 
-            chart.data.datasets[0].data = json.angle;
-            chart.data.datasets[1].data = json.heel_x;
-            chart.data.datasets[2].data = json.heel_y;
-            chart.data.datasets[3].data = json.ankle_x;
-            chart.data.datasets[4].data = json.ankle_y;
-            chart.data.datasets[5].data = json.toe_x;
-            chart.data.datasets[6].data = json.toe_y;
+      chart.data.datasets[0].data = json.angle;
+      chart.data.datasets[1].data = json.voltage;
+      chart.data.datasets[2].data = json.weights;
+      chart.data.datasets[3].data = json.temperature;
 
-            chart.update();
-        });
+      chart.update();
+    });
 });
 </script>
 @endpush

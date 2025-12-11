@@ -19,11 +19,11 @@ class Responden extends Model
 
     public function monitoring()
     {
-        return $this->hasMany(AnkleAngle::class);
+        return $this->hasMany(Monitoring::class);
     }
 
     public function sensorData()
     {
-        return $this->hasMany(AnkleAngle::class, 'responden_id');
+        return $this->hasMany(Monitoring::class, 'responden_id');
     }
 }

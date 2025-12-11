@@ -269,8 +269,9 @@
 
         {{-- CENTER NAV --}}
         <nav class="nav-center">
-            <a href="{{ route('dosen.monitoring') }}" class="nav-link">Monitoring</a>
-            <a href="{{ route('dosen.responden.index') }}" class="nav-link">Responden</a>
+          <a href="{{ route('dosen.dashboard') }}" class="nav-link">Dashboard</a>
+          <a href="{{ route('dosen.monitoring') }}" class="nav-link">Monitoring</a>
+          <a href="{{ route('dosen.responden.index') }}" class="nav-link">Responden</a>
         </nav>
 
         {{-- RIGHT: LOGOS + LOGIN --}}

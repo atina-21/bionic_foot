@@ -42,7 +42,7 @@ class User extends Authenticatable
 
     public function sensorData()
     {
-        return $this->hasMany(AnkleAngle::class, 'dosen_id');
+        return $this->hasMany(Monitoring::class, 'dosen_id');
     }
     // public function isSuperadmin()
     // {
